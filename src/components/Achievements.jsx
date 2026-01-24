@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { milestones } from '../Misc/content';
+import { milestones } from '../Misc/content.js';
 
 
 const Achievements = () => (

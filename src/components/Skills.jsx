@@ -1,4 +1,4 @@
-import { toolkits } from '../Misc/content';
+import { toolkits } from '../Misc/content.js';
 
 const Skills = () => (
   <div className="grid gap-5 md:grid-cols-2">

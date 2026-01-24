@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useDispatch, useSelector } from 'react-redux';
-import { setActiveSection, toggleTheme } from '../store/uiSlice';
+import { setActiveSection, toggleTheme } from '../store/uiSlice.js';
 
 const Navigation = ({ sections }) => {
   const dispatch = useDispatch();

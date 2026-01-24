@@ -1,28 +1,5 @@
 import { motion } from 'framer-motion';
-import {projects} from '../Misc/content';
-// const projects = [
-//   {
-//     title: 'Incident Atlas',
-//     description:
-//       'Realtime observability canvas that ingests infra metrics and annotates them with LLM summaries to help teams shorten MTTR by 32%.',
-//     stack: ['Go', 'Temporal', 'Postgres', 'gRPC'],
-//     impact: 'Cut weekly incident review time from 3h → 45m by surfacing correlated commits.',
-//   },
-//   {
-//     title: 'Prompt Garage',
-//     description:
-//       'Internal experimentation workbench where product pods can mix datasets, guardrails, and evaluation harnesses without touching infra.',
-//     stack: ['TypeScript', 'Next.js', 'Supabase', 'OpenAI API'],
-//     impact: 'Enabled 14 product launches with verified latency and cost forecasts.',
-//   },
-//   {
-//     title: 'DeltaMesh Scheduler',
-//     description:
-//       'A constraint-aware scheduler that predicts upcoming compute spikes for student hackathons and auto-warms the right clusters.',
-//     stack: ['Rust', 'Redis Streams', 'Azure Functions'],
-//     impact: 'Brought infra spend down 21% while keeping p99 under 300ms.',
-//   },
-// ];
+import {projects} from '../Misc/content.js';
 
 const Projects = () => (
   <div className="space-y-6">

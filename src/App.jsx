@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import Navigation from './components/Navigation';
-import SectionShell from './components/SectionShell';
-import Home from './components/Home';
-import Projects from './components/Projects';
-import Contributions from './components/Contributions';
-import Achievements from './components/Achievements';
-import Skills from './components/Skills';
-import Contact from './components/Contact';
+import Navigation from './components/Navigation.jsx';
+import SectionShell from './components/SectionShell.jsx';
+import Home from './components/Home.jsx';
+import Projects from './components/Projects.jsx';
+import Contributions from './components/Contributions.jsx';
+import Achievements from './components/Achievements.jsx';
+import Skills from './components/Skills.jsx';
+import Contact from './components/Contact.jsx';
 import { setActiveSection } from './store/uiSlice';
 
 const sections = [
