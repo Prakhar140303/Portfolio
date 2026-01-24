@@ -1,3 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+	--bg-sand: #f5f8f6;
+	--bg-night: #050709;
+	--ink: #0e141b;
+	--snow: #fefefe;
+	--mint: #69c6a1;
+	--pine: #0a5c51;
+	--pebble: #d9e3df;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	background-color: var(--bg-sand);
+	color: var(--ink);
+	min-height: 100vh;
+	line-height: 1.7;
+	letter-spacing: -0.01em;
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body[data-theme='night'] {
+	background-color: var(--bg-night);
+	color: var(--snow);
+}
+
+#root {
+	min-height: 100vh;
+}
+
+::selection {
+	background-color: var(--mint);
+	color: var(--ink);
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(116, 174, 147, 0.6);
+	border-radius: 999px;
+}
+
+.grid-lines {
+	background-image: linear-gradient(rgba(10, 92, 81, 0.08) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(10, 92, 81, 0.08) 1px, transparent 1px);
+	background-size: 120px 120px;
+}

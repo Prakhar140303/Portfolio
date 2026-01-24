@@ -1,48 +1,116 @@
-import { useState, useEffect } from 'react';
-import Header from './components/Header';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import Navigation from './components/Navigation';
+import SectionShell from './components/SectionShell';
 import Home from './components/Home';
-import Education from './components/Education';
-import Portfolio from './components/Portfolio';
-import Contact from './components/Contact';
+import Projects from './components/Projects';
+import Contributions from './components/Contributions';
+import Achievements from './components/Achievements';
 import Skills from './components/Skills';
-import Platforms from './components/Platforms';
-import Projects from './components/projects';
-import Loader from './components/Loader';
+import Contact from './components/Contact';
+import { setActiveSection } from './store/uiSlice';
+
+const sections = [
+  { id: 'home', label: 'home', hero: true, Component: Home },
+  {
+    id: 'projects',
+    label: 'projects',
+    eyebrow: 'Building with intent',
+    title: 'Projects shipping leverage',
+    description: 'Systems, platforms, and scrappy experiments that help teams move from idea to instrumented production quickly.',
+    Component: Projects,
+  },
+  {
+    id: 'contributions',
+    label: 'contributions',
+    eyebrow: 'Open source',
+    title: 'Contributions that compound',
+    description: 'PRs and community work where I obsess over developer ergonomics and reliability.',
+    Component: Contributions,
+  },
+  {
+    id: 'achievements',
+    label: 'achievements',
+    eyebrow: 'Signals',
+    title: 'Moments that shaped my craft',
+    description: 'Programs, residencies, and internships that taught me how to lead an engineering pod.',
+    Component: Achievements,
+  },
+  {
+    id: 'skills',
+    label: 'skills',
+    eyebrow: 'Toolkit',
+    title: 'Skills for resilient engineering',
+    description: 'Balanced mix of backend systems, data tooling, front-of-house craft, and product-thinking.',
+    Component: Skills,
+  },
+  {
+    id: 'contact',
+    label: 'contact',
+    eyebrow: 'Collaborate',
+    title: "Let's co-design the next sprint",
+    description: 'Quickest response via email - open to platform internships and research collabs.',
+    Component: Contact,
+  },
+];
+
 const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const dispatch = useDispatch();
+  const theme = useSelector((state) => state.ui.theme);
 
   useEffect(() => {
-    // simulate loading delay (e.g. asset load)
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2000); // adjust time as needed
+    document.body.dataset.theme = theme;
+  }, [theme]);
 
-    return () => clearTimeout(timer);
-  }, []);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            dispatch(setActiveSection(entry.target.id));
+          }
+        });
+      },
+      { threshold: 0.55 },
+    );
+
+    sections.forEach(({ id }) => {
+      const sectionElement = document.getElementById(id);
+      if (sectionElement) {
+        observer.observe(sectionElement);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [dispatch]);
+
+  const surfaceClass = theme === 'night' ? 'bg-night text-snow' : 'bg-sand text-ink';
+
   return (
-    <>{isLoading ? <Loader /> :
-      <div className='bg-[#1C1000]/95'>
-        <Header />
-          <main  className="p-12  h-screen w-screen bg-no-repeat bg-center bg-contain overflow-hiddensm:mb-12 mt-16 my-4" 
-            style={{
-              backgroundImage: "url('../assets/computer_background_transparent.png')",
-            }}>
-          <div className="  flex flex-col sm:p-4 p-32 items-center justify-center text-center overflow-hidden">
-            <Home />
-          </div>
-
-        </main>
-          <>
-          <Portfolio />
-          <Education />
-          <Skills />
-          <Platforms />
-          <Projects />
-        <Contact />
-
-          </>
-      </div>}
-    </>
+    <div className={`${surfaceClass} min-h-screen`}> 
+      <Navigation sections={sections.map(({ id, label }) => ({ id, label }))} />
+      <main className="relative mx-auto flex max-w-6xl flex-col gap-14 px-6 pb-24 pt-16">
+        <div className="pointer-events-none absolute inset-0 -z-10 opacity-70">
+          <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-mint/40 blur-[120px]" />
+          <div className="absolute right-10 top-40 h-40 w-40 rounded-full bg-pine/20 blur-3xl" />
+        </div>
+        {sections.map(({ id, hero, Component, ...meta }) => (
+          <section key={id} id={id} className="scroll-mt-32">
+            {hero ? (
+              <Component />
+            ) : (
+              <SectionShell {...meta}>
+                <Component />
+              </SectionShell>
+            )}
+          </section>
+        ))}
+        <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 text-sm text-ink/70 dark:text-snow/70">
+          <span>Copyright {new Date().getFullYear()} Prakhar Singh - Crafted with React, Redux, and Framer Motion.</span>
+          <span>Made for people who value thoughtful systems.</span>
+        </footer>
+      </main>
+    </div>
   );
 };
 
